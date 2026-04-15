@@ -1,0 +1,2 @@
+2026-04-15 18:35:08.734 | INFO     | main:predict_consumption:27 - İstek alındı: Bölge 1, Sıcaklık -50.0
+2026-04-15 18:35:08.737 | SUCCESS  | main:predict_consumption:34 - Tahmin başarılı: 450.75

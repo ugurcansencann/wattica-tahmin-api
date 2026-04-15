@@ -1,0 +1,26 @@
+name: CI Pipeline
+
+on: [push] # Kod her push edildiğinde çalışır
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu Çek
+        uses: actions/checkout@v3
+
+      - name: Python Kur
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Bağımlılıkları Yükle
+        run: |
+          pip install -r requirements.txt
+          pip install pytest httpx
+
+      - name: Testleri Çalıştır
+        run: pytest
+
+      - name: Docker Build Testi
+        run: docker build -t wattica-api-test .
